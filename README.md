@@ -1,5 +1,7 @@
 # Trending Topic & Editorial Research Finder
 
+**Aplikasi online:** https://trending-topic-editorial-finder-titania.streamlit.app/
+
 Dashboard riset editorial internal berbasis Python + Streamlit. Aplikasi menarik berita teknologi & bisnis digital 7 hari terakhir, mengelompokkan topik serupa menjadi klaster tren, memberi skor, menyusun paket brief siap tulis, dan mengekspor kalender editorial ke Excel.
 
 ## Fitur Utama
@@ -58,34 +60,3 @@ python text_mining.py      # uji clustering & scoring dengan data demo
 - Google News RSS sesekali membalas HTTP 429 saat banyak query paralel; scraper melakukan retry dengan backoff. Jika suatu sumber gagal, sumber lain tetap diproses.
 - Skor Tren memakai logaritma basis 10 agar komponen engagement (ratusan reactions/points) sebanding dengan bobot sumber/liputan; dengan Bonus Lokal default `2.5`, berita lokal singel (skor dasar `6.0`) berada di sekitar artikel global berengagement tinggi.
 - Kolom Excel: Kategori, Judul Trending, Skor Tren, Jumlah Artikel Serupa, Sumber Unik, Jenis Sumber, Total Engagement, Sudut Pandang Solusi, Kata Kunci Gambar Sampul, Media Peliput, Referensi 1–3, Tanggal Riset.
-
-## Publikasi ke GitHub
-
-```powershell
-git init -b main
-git add .
-git commit -m "Initial commit: Trending Topic & Editorial Research Finder"
-git remote add origin https://github.com/<username>/trending-topic-editorial-finder.git
-git push -u origin main
-```
-
-Buat repositori kosong di GitHub terlebih dahulu (tanpa README/.gitignore) dengan nama `trending-topic-editorial-finder`, lalu ganti `<username>` sesuai akun GitHub.
-
-## Deploy ke Streamlit Community Cloud (Gratis)
-
-1. Buka [share.streamlit.io](https://share.streamlit.io) dan login menggunakan akun GitHub.
-2. Klik **Create app** lalu pilih **Deploy a public app from a GitHub repo**.
-3. Isi:
-   - **Repository:** `<username>/trending-topic-editorial-finder`
-   - **Branch:** `main`
-   - **Main file path:** `app.py`
-4. (Opsional) Buka **Advanced settings** dan pilih versi Python 3.12 atau 3.13.
-5. Klik **Deploy**. Streamlit Cloud otomatis membaca `requirements.txt` dan memasang dependensi.
-6. Aplikasi dapat diakses di `https://<nama-app>.streamlit.app`.
-
-Catatan deploy:
-
-- Repositori harus **public**, atau repositori private harus diberi izin akses ke akun Streamlit Cloud.
-- Aplikasi tidak membutuhkan API key atau secrets; semua sumber data bersifat publik.
-- Server Streamlit Cloud harus bisa mengakses internet keluar (Google News RSS, Dev.to, Hacker News, RSS blog).
-- File `.streamlit/config.toml` ikut ter-deploy dan mengatur tema dasar terang; mode gelap tetap berfungsi lewat toggle di sidebar.
